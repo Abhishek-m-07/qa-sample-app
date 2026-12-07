@@ -1,0 +1,36 @@
+{
+  "snapshot_taken_at": "2026-11-01T00:00:00Z",
+  "accounts": [
+    {
+      "provider": "aws",
+      "account_id": "102030405060",
+      "name": "globex-aws-prod",
+      "simulated_latency_ms": 500,
+      "errors": {},
+      "resources": {
+        "s3_buckets": [
+          {
+            "name": "globex-backups-private",
+            "region": "eu-west-1",
+            "public_access_block": {
+              "block_public_acls": true,
+              "ignore_public_acls": true,
+              "block_public_policy": true,
+              "restrict_public_buckets": true
+            }
+          }
+        ],
+        "security_groups": [
+          {
+            "group_id": "sg-globex-ssh-open",
+            "name": "globex-jumpbox",
+            "region": "eu-west-1",
+            "ingress": [
+              {"protocol": "tcp", "from_port": 22, "to_port": 22, "cidrs": ["0.0.0.0/0"]}
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

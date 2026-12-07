@@ -1,0 +1,236 @@
+{
+  "snapshot_taken_at": "2026-11-01T00:00:00Z",
+  "accounts": [
+    {
+      "provider": "aws",
+      "account_id": "445566778899",
+      "name": "acme-aws-prod",
+      "simulated_latency_ms": 800,
+      "errors": {},
+      "resources": {
+        "s3_buckets": [
+          {
+            "name": "acme-prod-assets",
+            "region": "us-east-1",
+            "public_access_block": {
+              "block_public_acls": true,
+              "ignore_public_acls": true,
+              "block_public_policy": true,
+              "restrict_public_buckets": true
+            }
+          },
+          {
+            "name": "acme-public-exports",
+            "region": "us-east-1",
+            "public_access_block": {
+              "block_public_acls": false,
+              "ignore_public_acls": false,
+              "block_public_policy": true,
+              "restrict_public_buckets": true
+            }
+          },
+          {
+            "name": "acme-audit-logs",
+            "region": "ap-south-1",
+            "public_access_block": null
+          }
+        ],
+        "security_groups": [
+          {
+            "group_id": "sg-acme-web-01",
+            "name": "web-alb",
+            "region": "us-east-1",
+            "ingress": [
+              {"protocol": "tcp", "from_port": 443, "to_port": 443, "cidrs": ["0.0.0.0/0", "::/0"]}
+            ]
+          },
+          {
+            "group_id": "sg-acme-ssh-v6",
+            "name": "ipv6-bastion",
+            "region": "ap-south-1",
+            "ingress": [
+              {"protocol": "tcp", "from_port": 22, "to_port": 22, "cidrs": ["::/0"]}
+            ]
+          },
+          {
+            "group_id": "sg-acme-range-rdp",
+            "name": "admin-range",
+            "region": "ap-south-1",
+            "ingress": [
+              {"protocol": "tcp", "from_port": 3380, "to_port": 3400, "cidrs": ["0.0.0.0/0"]}
+            ]
+          },
+          {
+            "group_id": "sg-acme-corp-ssh",
+            "name": "office-ssh",
+            "region": "us-east-1",
+            "ingress": [
+              {"protocol": "tcp", "from_port": 22, "to_port": 22, "cidrs": ["198.51.100.0/24"]}
+            ]
+          },
+          {
+            "group_id": "sg-acme-udp-dns",
+            "name": "dns-udp",
+            "region": "us-east-1",
+            "ingress": [
+              {"protocol": "udp", "from_port": 53, "to_port": 53, "cidrs": ["0.0.0.0/0"]}
+            ]
+          },
+          {
+            "group_id": "sg-acme-all-open",
+            "name": "debug-all",
+            "region": "us-east-1",
+            "ingress": [
+              {"protocol": "-1", "from_port": null, "to_port": null, "cidrs": ["0.0.0.0/0"]}
+            ]
+          }
+        ],
+        "iam_users": [
+          {
+            "user_name": "deploy-bot",
+            "access_keys": [
+              {"key_id": "AKIAEXAMPLE0001", "status": "Active", "created_at": "2026-08-03T00:00:00Z"}
+            ]
+          },
+          {
+            "user_name": "legacy-sync",
+            "access_keys": [
+              {"key_id": "AKIAEXAMPLE0002", "status": "Active", "created_at": "2026-08-02T23:59:59Z"}
+            ]
+          },
+          {
+            "user_name": "ex-vendor",
+            "access_keys": [
+              {"key_id": "AKIAEXAMPLE0003", "status": "Inactive", "created_at": "2024-03-10T00:00:00Z"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "provider": "aws",
+      "account_id": "998877665544",
+      "name": "acme-aws-sandbox",
+      "simulated_latency_ms": 1200,
+      "errors": {"iam_users": "AccessDenied"},
+      "resources": {
+        "s3_buckets": [
+          {
+            "name": "acme-sandbox-artifacts",
+            "region": "us-west-2",
+            "public_access_block": {
+              "block_public_acls": true,
+              "ignore_public_acls": true,
+              "block_public_policy": true,
+              "restrict_public_buckets": true
+            }
+          }
+        ],
+        "security_groups": [
+          {
+            "group_id": "sg-sbx-bad-port",
+            "name": "malformed-sg",
+            "region": "us-west-2",
+            "ingress": [
+              {"protocol": "tcp", "from_port": "ssh", "to_port": 22, "cidrs": ["0.0.0.0/0"]}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "provider": "azure",
+      "account_id": "3d7c1b2e-9a40-4f18-8c2d-7e6f5a4b3c21",
+      "name": "acme-azure-core",
+      "simulated_latency_ms": 600,
+      "errors": {},
+      "resources": {
+        "network_security_groups": [
+          {
+            "name": "nsg-app-tier",
+            "region": "centralindia",
+            "rules": [
+              {"name": "allow-https", "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "source": "Internet", "destination_ports": "443"}
+            ]
+          },
+          {
+            "name": "nsg-bastion-open",
+            "region": "centralindia",
+            "rules": [
+              {"name": "allow-ssh-star", "direction": "Inbound", "access": "Allow", "protocol": "Tcp", "source": "*", "destination_ports": "22"}
+            ]
+          },
+          {
+            "name": "nsg-egress-deny",
+            "region": "southindia",
+            "rules": [
+              {"name": "deny-ssh-in", "direction": "Inbound", "access": "Deny", "protocol": "Tcp", "source": "Internet", "destination_ports": "22"},
+              {"name": "allow-ssh-out", "direction": "Outbound", "access": "Allow", "protocol": "Tcp", "source": "*", "destination_ports": "22"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "provider": "gcp",
+      "account_id": "acme-gcp-platform",
+      "name": "acme-gcp-platform",
+      "simulated_latency_ms": 1000,
+      "errors": {},
+      "resources": {
+        "gcs_buckets": [
+          {
+            "name": "acme-gcp-media",
+            "region": "asia-south1",
+            "uniform_bucket_level_access": true,
+            "iam_bindings": [{"role": "roles/storage.objectViewer", "members": ["allUsers"]}]
+          },
+          {
+            "name": "acme-gcp-warehouse",
+            "region": "asia-south1",
+            "uniform_bucket_level_access": false,
+            "iam_bindings": [{"role": "roles/storage.objectAdmin", "members": ["group:sec-eng@acme.example"]}]
+          }
+        ],
+        "firewall_rules": [
+          {
+            "name": "fw-iap-ssh",
+            "region": "global",
+            "direction": "INGRESS",
+            "disabled": false,
+            "source_ranges": ["35.235.240.0/20"],
+            "allowed": [{"IPProtocol": "tcp", "ports": ["22"]}],
+            "description": "SSH via Identity-Aware Proxy"
+          },
+          {
+            "name": "fw-vendor-rdp",
+            "region": "global",
+            "direction": "INGRESS",
+            "disabled": false,
+            "source_ranges": ["0.0.0.0/0"],
+            "allowed": [{"IPProtocol": "tcp", "ports": ["3389"]}],
+            "description": "<img src=x onerror=alert('xss-probe')> vendor temp rule"
+          },
+          {
+            "name": "fw-legacy-disabled",
+            "region": "global",
+            "direction": "INGRESS",
+            "disabled": true,
+            "source_ranges": ["0.0.0.0/0"],
+            "allowed": [{"IPProtocol": "all"}],
+            "description": "Disabled after audit"
+          },
+          {
+            "name": "fw-outbound-ssh",
+            "region": "global",
+            "direction": "EGRESS",
+            "disabled": false,
+            "destination_ranges": ["0.0.0.0/0"],
+            "allowed": [{"IPProtocol": "tcp", "ports": ["22"]}],
+            "description": "Outbound build SSH"
+          }
+        ]
+      }
+    }
+  ]
+}
