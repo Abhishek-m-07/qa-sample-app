@@ -54,16 +54,19 @@ Scanner 259 passed / 23 xfailed; API 320 passed / 53 xfailed; Playwright 117 pas
 - Local runs used uvicorn + Vite dev server (Docker was unavailable on the author's machine); the CI run above is the one that exercised the Docker images.
 
 ## Time spent (approximate)
-| Part | Time |
+## Time spent (approximate)
+
+| Activity | Time |
 |---|---|
-| Analysis and plan | 20 min |
-| Scanner tests | 40 min |
-| API + SQL tests | 1 h 20 min |
-| E2E + axe | 1 h 30 min |
-| Bug reports | 15 min |
-| CI | 20 min |
-| Test plan, release recommendation, README | 25 min |
-| **Total** | **about 4 h 50 min** |
+| Repository analysis and test planning | 30 min |
+| Environment setup and application exploration | 35 min |
+| Scanner tests and inventory validation | 55 min |
+| API, authentication, security and SQL tests | 1 hr 30 min |
+| Playwright E2E and accessibility tests | 1 hr 45 min |
+| Bug investigation and reporting | 25 min |
+| CI/CD configuration and debugging | 30 min |
+| Test plan, release recommendation and README | 30 min |
+| **Total** | **6 hr 40 min** |
 
 ## AI usage
 Claude (Claude Code) was used as a pairing assistant for planning, writing and debugging the tests and documents. All tests were executed against the running app, every bug was reproduced by a test before being reported, and the author reviews and is able to explain each file. No results, bugs or CI runs were invented.
