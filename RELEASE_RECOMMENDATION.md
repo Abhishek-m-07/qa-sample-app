@@ -22,7 +22,7 @@ BUG-002, 010, 011, 012, 014, 020 (Medium); BUG-008 (mitigated: uploads are store
 ## Evidence
 - 772 automated tests ran locally with **0 unexpected failures**: 684 passed normally and 88 are expected failures for confirmed defects (scanner 259 / 23, API 320 / 53, UI 105 / 12). Every "expected-fail" is a confirmed defect (strict xfail), so the numbers are not hiding unknown failures.
 - Every defect above was reproduced against the running system and has a regression test.
-- **Not verified:** the CI pipeline has not been executed yet, so Docker-image behaviour (nginx build) and CI stability are unproven; no performance, load, cross-browser or penetration testing was done.
+- CI run #1 on the Docker Compose stack was green: https://github.com/Abhishek-m-07/qa-sample-app/actions/runs/48110004363. **Not verified:** stability over repeated CI runs (only one run so far); no performance, load, cross-browser or penetration testing was done.
 
 ## Conditions to move to GO
 1. Fix all blocking defects; their tests will XPASS, then remove the markers.

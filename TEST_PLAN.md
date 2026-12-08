@@ -42,7 +42,7 @@ Confirmed defects are never hidden by weakening assertions. The test asserts the
 | API | 320 | 53 | 0 (stable on 2 runs) |
 | E2E + a11y | 117 (105 normal + 12 `test.fail` known bugs) | — | 0 (stable on 2 runs) |
 
-CI (GitHub Actions) is written but has not yet run; no pipeline result is claimed.
+CI (GitHub Actions) run #1 on the Docker Compose stack passed (lint job and tests job both green): https://github.com/Abhishek-m-07/qa-sample-app/actions/runs/48110004363
 
 ## 8. Risks, assumptions and limitations
 - Local runs used a dev server (Vite, StrictMode) rather than the nginx image, so tests avoid absolute request counts; CI exercises the Docker build.

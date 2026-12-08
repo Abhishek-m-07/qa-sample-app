@@ -51,7 +51,7 @@ Scanner 259 passed / 23 xfailed; API 320 passed / 53 xfailed; Playwright 117 pas
 - Spec is the oracle: expected scanner results were derived by hand (`tests/expectations.py`), not copied from SUT output.
 - Where the spec is ambiguous (Azure `ports` list form, non-boolean `disabled` on GCP rules) tests do not assert; BUG-004 is a judgement call and is labelled so.
 - API/UI tests never import backend code; only the scanner tests do.
-- Tests ran locally against uvicorn + Vite dev server (Docker was unavailable on the author's machine); CI uses the Docker images.
+- Local runs used uvicorn + Vite dev server (Docker was unavailable on the author's machine); the CI run above is the one that exercised the Docker images.
 
 ## Time spent (approximate)
 | Part | Time |
@@ -69,7 +69,7 @@ Scanner 259 passed / 23 xfailed; API 320 passed / 53 xfailed; Playwright 117 pas
 Claude (Claude Code) was used as a pairing assistant for planning, writing and debugging the tests and documents. All tests were executed against the running app, every bug was reproduced by a test before being reported, and the author reviews and is able to explain each file. No results, bugs or CI runs were invented.
 
 ## CI
-Workflow: `.github/workflows/ci.yml`. Green run link: **pending — the pipeline has not been executed yet** (push to your fork and add the run URL here once it passes).
+Workflow: `.github/workflows/ci.yml`. Green run (commit `105ab57`, branch `qa-suite`, both jobs passed in 5m 5s on the Docker Compose stack): https://github.com/Abhishek-m-07/qa-sample-app/actions/runs/48110004363
 
 ---
 
