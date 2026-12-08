@@ -1,0 +1,14 @@
+# CI-only override (the original docker-compose.yml is untouched). Used as:
+#   docker compose -f docker-compose.yml -f docker-compose.ci.yml up -d --build --wait
+# Why: the SUT keeps its SQLite file in a named volume, which the host-side test runner cannot open.
+# The DB tests (tests/api/test_database.py) need a READ-ONLY look at that file via DB_PATH, so here the
+# data directory is bind-mounted to ./.ci-data and the container runs as the runner's own uid so the
+# WAL/-shm files are readable by pytest.
+services:
+  api:
+    user: "${CI_UID_GID:-1001:1001}"
+    environment:
+      MG_SECRET_KEY: "${MG_SECRET_KEY:-mini-gauntlet-staging-secret-2026}"
+    volumes:
+      - ./data:/app/data:ro
+      - ./.ci-data:/var/lib/minigauntlet

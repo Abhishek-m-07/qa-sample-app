@@ -8,3 +8,11 @@ dist/
 *.db-wal
 *.db-shm
 .DS_Store
+
+# QA suite local config / artefacts
+qa.env
+.env
+test-results/
+playwright-report/
+reports/
+.ruff_cache/
