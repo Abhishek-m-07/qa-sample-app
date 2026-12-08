@@ -1,0 +1,7 @@
+line-length = 110
+target-version = "py311"
+extend-exclude = ["backend", "frontend", "data", ".venv", "node_modules"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # line length is enforced by `ruff format`; long SQL / literals are fine
