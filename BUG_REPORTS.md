@@ -111,10 +111,10 @@ All defects below were **reproduced against the running system** by the automate
 
 ## BUG-003 — One malformed record aborts the whole collection
 - **Severity / Priority:** High / P2. **Component:** `run_collection` (`try` around the loop, ~L335).
-- **Steps:** run a collection with one resource missing a required key between two valid ones.
-- **Expected:** the bad record becomes CANNOT_SCAN; the others are still evaluated.
-- **Actual:** the rest of the collection after the bad record is lost, so a single bad record hides real FAIL findings.
-- **Regression:** `test_scoring_resilience.py` (3 tests marked `BUG_003`).
+- **Steps:** run AWS-S3-01 over `[good bucket, {"name": "broken"} (no `public_access_block`), failing bucket, good bucket]`. The same happens with a resource that has no name/id field, and for all 7 checks when a malformed record comes first.
+- **Expected:** the bad record becomes CANNOT_SCAN and the remaining resources are still evaluated (spec: CANNOT_SCAN "without aborting remaining resources").
+- **Actual:** the bad record yields CANNOT_SCAN, but every resource after it is dropped (2 findings instead of 4; `[CANNOT_SCAN]` instead of `[CANNOT_SCAN, PASS]`). A failing bucket after a bad record is never reported.
+- **Regression:** `test_scoring_resilience.py` (3 test functions marked `BUG_003`; one is parametrised over all 7 checks).
 
 ## BUG-002 — AWS-IAM-01 flags a key at exactly 90 days
 - **Severity / Priority:** Medium / P2. **Component:** `app/checks.py`, IAM key age.
@@ -130,8 +130,8 @@ All defects below were **reproduced against the running system** by the automate
 
 ## BUG-011 — Any JSON accepted as a snapshot
 - **Severity / Priority:** Medium / P2. **Component:** `PUT` upload content.
-- **Steps:** PUT `{"hello": "world"}` (or `[]`).
-- **Expected:** 400/422 (not a snapshot). **Actual:** 200; the failure only surfaces later when a scan on it is created.
+- **Steps:** PUT a JSON body that is not a snapshot, e.g. `{}`, `[]`, `null`, `{"foo": "bar"}`, `accounts` not a list, or a snapshot with `snapshot_taken_at: "not-a-date"`.
+- **Expected:** 400/422. **Actual:** 200, and starting a scan on that upload is accepted too (202 instead of 422).
 - **Regression:** `test_uploads.py` (2 tests).
 
 ## BUG-012 — No 409 when the account already has a RUNNING scan
@@ -154,15 +154,15 @@ All defects below were **reproduced against the running system** by the automate
 
 ## BUG-008 — Presign accepts traversal / separator filenames
 - **Severity / Priority:** Medium (mitigated) / P3. **Component:** `POST /api/uploads/presign`.
-- **Steps:** presign with `filename = "../../etc/x.json"` or `a/b.json`.
-- **Expected:** 422. **Actual:** 201.
+- **Steps:** presign with `filename` set to `../snapshot.json`, `../../etc/passwd`, `..`, `/etc/passwd`, `dir/snapshot.json`, the backslash forms of these, or an empty string.
+- **Expected:** 422. **Actual:** 201 for every one of these.
 - **Honest impact:** the server stores the content under a generated `upl_<hex>.json` name, so no path traversal on disk was observed (`test_database.py` proves this). It is an input-validation gap and a defence-in-depth issue, not an exploitable file write today. That is why it is Medium and not High.
 - **Regression:** `test_uploads.py` (`BUG_008`).
 
 ## BUG-009 — Filename not URL-encoded in `upload_url`
 - **Severity / Priority:** Low / P3. **Component:** presign response.
-- **Steps:** presign with filename `x.json&evil=1`.
-- **Expected:** encoded in `upload_url`. **Actual:** inserted raw, so extra query parameters can be injected into the returned URL.
+- **Steps:** presign with filename `x.json&exp=1&sig=evil`.
+- **Expected:** 422, or the name percent-encoded in `upload_url` so `exp` and `sig` each appear once. **Actual:** inserted raw, so the URL carries duplicate `exp`/`sig` query parameters.
 - **Regression:** `test_uploads.py` (`BUG_009`).
 
 ## BUG-016 — Non-ASCII-digit MFA code returns 500
@@ -173,7 +173,7 @@ All defects below were **reproduced against the running system** by the automate
 
 ## BUG-004 — Collector stores `ClientError`, not `AccessDenied`
 - **Severity / Priority:** Low / P4. **Component:** `app/aws_collector.py`.
-- **Steps:** with moto, make a collection call return AccessDenied.
+- **Steps:** call `collect_aws_account` with an IAM client whose `list_users` raises a botocore `ClientError` with code `AccessDenied` (a small denying stub; the S3/EC2 clients are moto).
 - **Expected (my reading):** the recorded error reason carries the AWS code `AccessDenied`. **Actual:** it records the exception class name `ClientError`.
 - **Caveat:** this is a **judgement call**. The spec does not state exactly what the field must hold, so it may be intended. Reported because the class name loses the one fact a user needs (permission vs. throttling). Easy to downgrade to "question for the dev" if the spec confirms the current behaviour.
 - **Regression:** `test_aws_collector.py` (inline strict xfail).
